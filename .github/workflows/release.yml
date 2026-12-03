@@ -69,7 +69,7 @@ jobs:
           CHANGES=$(awk -v version="## $GITHUB_REF_NAME" '{
              if ($0 ~ "^## " && found) exit;
              if (found) print;
-             if ($0 == version) found=1;
+             if ($0 == version || index($0, version " - ") == 1) found=1;
           }' CHANGELOG.md)
           if [ -n "$CHANGES" ]; then
             echo -e "### Changes\n$CHANGES" > "CHANGELOG-$GITHUB_REF_NAME.md"
